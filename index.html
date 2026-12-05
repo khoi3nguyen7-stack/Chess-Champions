@@ -1,86 +1,59 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Chess Opening RNG</title>
-
+    <meta name="theme-color" content="#171b18">
+    <title>Chess500 - Opening Generator</title>
     <link rel="stylesheet" href="style.css">
-
 </head>
-
 <body>
+    <main class="app-shell">
+        <header class="brand">
+            <div class="brand-mark" aria-hidden="true">
+                <span>♞</span>
+            </div>
+            <div>
+                <p class="eyebrow">Opening generator</p>
+                <h1>Chess<span>500</span></h1>
+            </div>
+        </header>
 
-    <div class="container">
+        <section class="generator" aria-labelledby="selection-title">
+            <fieldset class="selection" id="sideSelection">
+                <legend id="selection-title">Choose your side</legend>
+                <div class="side-options">
+                    <label>
+                        <input type="radio" name="side" value="White" checked>
+                        <span><b aria-hidden="true">♙</b> White</span>
+                    </label>
+                    <label>
+                        <input type="radio" name="side" value="Black">
+                        <span><b aria-hidden="true">♟</b> Black</span>
+                    </label>
+                    <label>
+                        <input type="radio" name="side" value="Both">
+                        <span><b aria-hidden="true">♞</b> Both</span>
+                    </label>
+                </div>
+            </fieldset>
 
-        <h1>Chess500</h1>
+            <button id="spinButton" type="button">
+                <span class="button-icon" aria-hidden="true">↻</span>
+                <span class="button-label">Spin</span>
+            </button>
 
-        <p class="subtitle">
-            Try new oepnings
-            Experience new challenges
-            Explore diffrent playstyles
-        </p>
+            <section class="result" aria-label="Generated opening">
+                <p class="result-label">Your opening</p>
+                <h2 id="openingName">Ready to play</h2>
+                <p id="openingDescription">Choose a side and let the board decide.</p>
+                <p id="openingMessage" class="opening-tip"></p>
+            </section>
 
-        <!-- Side Selection -->
-
-        <div class="selection">
-
-            <h2>Choose a Side</h2>
-
-            <label>
-                <input type="radio" name="side" value="White" checked>
-                White
-            </label>
-
-            <label>
-                <input type="radio" name="side" value="Black">
-                Black
-            </label>
-
-            <label>
-                <input type="radio" name="side" value="Both">
-                Both
-            </label>
-
-        </div>
-
-        <!-- Spin Button -->
-
-        <button id="spinButton">
-
-             🔁 SPIN 🔁
-
-        </button>
-
-        <!-- Result -->
-
-        <div class="result">
-
-            <h2 id="openingName">
-                Press Spin!
-            </h2>
-
-            <p id="openingDescription">
-
-                A description will appear here.
-
-            </p>
-
-            <h3 id="openingMessage">
-
-                Your custom message goes here.
-
-            </h3>
-
-        </div>
-
-    </div>
+            <p id="liveStatus" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+        </section>
+    </main>
 
     <script src="script.js"></script>
-
 </body>
-
 </html>
